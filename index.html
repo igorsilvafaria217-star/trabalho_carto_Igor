@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b30">
+  <title>Geoportal das Áreas de Preservação — Belo Horizonte</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#"><span class="mark">✳</span><span><b>GEOPORTAL</b><small>Território & conservação</small></span></a><div class="context">MINAS GERAIS <i>/</i> REGIÃO IMEDIATA DE BELO HORIZONTE</div><button id="about-button">Sobre o projeto ↗</button></header>
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="eyebrow">ATLAS AMBIENTAL · MG</div><h1>Áreas de<br><em>preservação</em></h1>
+      <p class="intro">Explore as unidades de conservação na região imediata de Belo Horizonte.</p>
+      <div class="stats"><div><b id="total-count">—</b><small>unidades mapeadas</small></div><div><b>03</b><small>camadas geográficas</small></div></div>
+      <section><div class="section-title"><h2>Camadas do mapa</h2><button id="toggle-layers">Recolher</button></div>
+        <label class="layer"><input id="toggle-estadual" type="checkbox" checked><i class="swatch state"></i><span><b>Unidades estaduais</b><small id="count-estadual">Carregando…</small></span></label>
+        <label class="layer"><input id="toggle-federal" type="checkbox" checked><i class="swatch fed"></i><span><b>Unidades federais</b><small id="count-federal">Carregando…</small></span></label>
+        <label class="layer"><input id="toggle-limite" type="checkbox" checked><i class="swatch outline"></i><span><b>Região imediata</b><small>Belo Horizonte · limite regional</small></span></label>
+      </section>
+      <section class="search-section"><h2>Encontrar uma unidade</h2><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Buscar pelo nome…" autocomplete="off"><kbd>/</kbd></label><div id="search-results"></div></section>
+      <div class="legend"><h2>Legenda</h2><span><i class="swatch state"></i>Conservação estadual</span><span><i class="swatch fed"></i>Conservação federal</span><span><i class="swatch outline"></i>Limite da região</span></div>
+      <footer>Dados geográficos fornecidos pelo projeto<br><b>Autor · Igor Silva Faria</b></footer>
+    </aside>
+    <section class="map-wrap" aria-label="Mapa interativo das áreas de preservação"><div id="map"></div>
+      <div class="map-title"><small>MAPA INTERATIVO</small><b>Região imediata de Belo Horizonte</b><span>Minas Gerais, Brasil</span></div>
+      <div class="map-tools"><button id="toggle-areas" aria-label="Ocultar áreas de preservação" title="Ocultar áreas de preservação" aria-pressed="true">▧ <span>Ocultar áreas</span></button><button id="zoom-region">◎ <span>Enquadrar região</span></button><button id="locate" title="Minha localização">⌖</button></div>
+      <div class="credit">Base cartográfica © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> · Camadas: GeoJSON do projeto</div>
+      <article id="info-card" class="info-card"><button id="close-info" aria-label="Fechar">×</button><small>DETALHES DA UNIDADE</small><h2 id="info-name">Selecione uma área</h2><div id="info-content"><p>Clique em um polígono para consultar seus atributos.</p></div></article>
+      <div id="loading" class="loading">Carregando camadas geográficas…</div>
+    </section>
+  </main>
+  <dialog id="about-dialog"><button id="close-about" class="close">×</button><small> SOBRE O PROJETO</small><h2>Conhecer para preservar.</h2><p>Este geoportal reúne o limite da região imediata de Belo Horizonte e informações de unidades de conservação estaduais e federais presentes nos arquivos do projeto.</p><p>Pesquisa e desenvolvimento<br><b>Igor Silva Faria</b></p><small>Os atributos são apresentados conforme os dados de origem.</small></dialog>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="script.js"></script>
+</body></html>
